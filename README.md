@@ -2,7 +2,7 @@
 
 # ❄️ Winter ML Training
 
-**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion and EDA to preprocessing, feature scaling, and model-ready train/test pipelines.**
+**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion, preprocessing, and EDA to feature scaling, train/test splitting, and regression model evaluation.**
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
@@ -45,7 +45,8 @@ flowchart LR
     C --> D["4. Feature Encoding<br/>Label & One-Hot"]
     D --> E["5. Feature Scaling<br/>Standard & MinMax"]
     E --> F["6. Train / Test Split<br/>80 / 20 Partition"]
-    F -.-> G["7. Regression &<br/>Classification (Next)"]
+    F --> G["7. Model Evaluation<br/>MAE · MSE · RMSE · R²"]
+    G -.-> H["8. More Regression &<br/>Classification (Next)"]
 
     style A fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style B fill:#1e3a5f,stroke:#4da6ff,color:#fff
@@ -53,21 +54,30 @@ flowchart LR
     style D fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style E fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style F fill:#1e3a5f,stroke:#4da6ff,color:#fff
-    style G fill:#2d3748,stroke:#a0aec0,stroke-dasharray: 5 5,color:#e2e8f0
+    style G fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style H fill:#2d3748,stroke:#a0aec0,stroke-dasharray: 5 5,color:#e2e8f0
 ```
 
 ---
 
 ## 📓 Notebooks Overview
 
+### 🛠️ Preprocessing ([`Preprocessing/`](./Preprocessing))
+
 | # | Notebook | Dataset Used | Key Concepts & APIs |
 |:-:|:---------|:-------------|:--------------------|
-| 1 | **[Dataset_Input.ipynb](./Dataset_Input.ipynb)** | Iris (`sklearn` & Kaggle), `data.csv` | Loading data via `sklearn.datasets.load_iris()`, `pd.read_csv()`, and `kagglehub.dataset_download()` |
-| 2 | **[Exploratory_Data_Analysis.ipynb](./Exploratory_Data_Analysis.ipynb)** | Diabetes (`sklearn.datasets`) | DataFrame creation, `head`/`tail`, `shape`, `size`, `info`, `describe`, null & duplicate checks, `df.corr()`, Seaborn heatmap, Matplotlib scatter plot, and splitting `X` / `Y` |
-| 3 | **[Missing_And_Duplicates.ipynb](./Missing_And_Duplicates.ipynb)** | `Placement_Dataset.csv` | Mean imputation (`fillna()` + `SimpleImputer` reference), dropping nulls (`dropna()`), duplicate detection/removal (`duplicated()`, `drop_duplicates()`), and data-loss analysis |
-| 4 | **[Label_Encoding.ipynb](./Label_Encoding.ipynb)** | `iris_data.csv` | Categorical encoding with `LabelEncoder` and `OneHotEncoder(sparse_output=False)` (plus `pd.get_dummies()` reference) and ordinal vs. nominal trade-offs |
-| 5 | **[Data_Standardization.ipynb](./Data_Standardization.ipynb)** | Sample 2D NumPy arrays | `StandardScaler` vs. `MinMaxScaler`, and preventing data leakage with `fit_transform()` (train) vs. `transform()` (test) |
-| 6 | **[Train_Test_Split.ipynb](./Train_Test_Split.ipynb)** | Breast Cancer (`sklearn.datasets`) | Loading 30-feature binary classification data, separating features (`X`) and target (`Y`), and 80/20 splitting with `train_test_split(..., test_size=0.2, random_state=2)` |
+| 1 | **[Dataset_Input.ipynb](./Preprocessing/Dataset_Input.ipynb)** | Iris (`sklearn` & Kaggle), `data.csv` | Loading data via `sklearn.datasets.load_iris()`, `pd.read_csv()`, and `kagglehub.dataset_download()` |
+| 2 | **[Missing_And_Duplicates.ipynb](./Preprocessing/Missing_And_Duplicates.ipynb)** | `Placement_Dataset.csv` | Mean imputation (`fillna()` + `SimpleImputer` reference), dropping nulls (`dropna()`), duplicate detection/removal (`duplicated()`, `drop_duplicates()`), and data-loss analysis |
+| 3 | **[Label_Encoding.ipynb](./Preprocessing/Label_Encoding.ipynb)** | `iris_data.csv` | Categorical encoding with `LabelEncoder` and `OneHotEncoder(sparse_output=False)` (plus `pd.get_dummies()` reference) and ordinal vs. nominal trade-offs |
+| 4 | **[Data_Standardization.ipynb](./Preprocessing/Data_Standardization.ipynb)** | Sample 2D NumPy arrays | `StandardScaler` vs. `MinMaxScaler`, and preventing data leakage with `fit_transform()` (train) vs. `transform()` (test) |
+| 5 | **[Train_Test_Split.ipynb](./Preprocessing/Train_Test_Split.ipynb)** | Breast Cancer (`sklearn.datasets`) | Loading 30-feature binary classification data, separating features (`X`) and target (`Y`), and 80/20 splitting with `train_test_split(..., test_size=0.2, random_state=2)` |
+
+### 📈 Evaluation & Analysis ([`Evaluation_And_Analysis/`](./Evaluation_And_Analysis))
+
+| # | Notebook | Dataset Used | Key Concepts & APIs |
+|:-:|:---------|:-------------|:--------------------|
+| 6 | **[Exploratory_Data_Analysis.ipynb](./Evaluation_And_Analysis/Exploratory_Data_Analysis.ipynb)** | Diabetes (`sklearn.datasets`) | DataFrame creation, `head`/`tail`, `shape`, `size`, `info`, `describe`, null & duplicate checks, `df.corr()`, Seaborn heatmap, Matplotlib scatter plot, and splitting `X` / `Y` |
+| 7 | **[Evaluation_Metrics.ipynb](./Evaluation_And_Analysis/Evaluation_Metrics.ipynb)** | Diabetes (`sklearn.datasets`) | Fitting `LinearRegression` (80/20 split), computing **MAE**, **MSE**, **RMSE**, and **R² Score**, summary table, Actual vs. Predicted scatter plot, and residual distribution (`sns.histplot` with KDE) |
 
 ### 💡 Highlights & Key Takeaways
 
@@ -115,6 +125,18 @@ flowchart LR
 - Partitions the Breast Cancer dataset (30 numerical features, binary target) into an **80% training set** and **20% test set** with a fixed `random_state=2` for reproducibility before fitting downstream classifiers such as Logistic Regression.
 </details>
 
+<details>
+<summary><b>7. Model Evaluation Metrics — Measuring Regression Performance</b></summary>
+
+- Trains a `LinearRegression` model on the Diabetes dataset (`442 × 10`, split into `353` train / `89` test samples with `random_state=2`).
+- Reports test-set performance in a clean summary table:
+  - **MAE:** `45.21` (average absolute error)
+  - **MSE:** `3094.46` (heavily penalizes larger errors)
+  - **RMSE:** `55.63` (error in the same units as the target)
+  - **R² Score:** `0.44` (proportion of variance explained)
+- Plots **Actual vs. Predicted** values and the **Prediction Error distribution** with a KDE curve (`sns.histplot`).
+</details>
+
 ---
 
 ## 📊 Datasets Catalog
@@ -140,12 +162,15 @@ All CSV files are organized inside the [`Datasets/`](./Datasets) directory:
 
 ```text
 winter-ml-training/
-├── 📄 Dataset_Input.ipynb               # Loading data (sklearn, CSV, kagglehub)
-├── 📄 Exploratory_Data_Analysis.ipynb   # Stats, null checks, heatmaps & scatter plots
-├── 📄 Missing_And_Duplicates.ipynb      # Imputation, dropping nulls & deduplication
-├── 📄 Label_Encoding.ipynb              # LabelEncoder & OneHotEncoder
-├── 📄 Data_Standardization.ipynb        # StandardScaler, MinMaxScaler & leakage rule
-├── 📄 Train_Test_Split.ipynb            # 80/20 train/test split on Breast Cancer data
+├── 📁 Preprocessing/                    # Data ingestion, cleaning, encoding, scaling & splitting
+│   ├── Dataset_Input.ipynb              # Loading data (sklearn, CSV, kagglehub)
+│   ├── Missing_And_Duplicates.ipynb     # Imputation, dropping nulls & deduplication
+│   ├── Label_Encoding.ipynb             # LabelEncoder & OneHotEncoder
+│   ├── Data_Standardization.ipynb       # StandardScaler, MinMaxScaler & leakage rule
+│   └── Train_Test_Split.ipynb           # 80/20 train/test split on Breast Cancer data
+├── 📁 Evaluation_And_Analysis/          # EDA & model performance evaluation
+│   ├── Exploratory_Data_Analysis.ipynb  # Stats, null checks, heatmaps & scatter plots
+│   └── Evaluation_Metrics.ipynb         # LinearRegression + MAE, MSE, RMSE, R² & residual plots
 ├── 📁 Datasets/                         # 8 bundled CSV datasets for practice
 │   ├── data.csv
 │   ├── DataSet.csv
@@ -156,9 +181,7 @@ winter-ml-training/
 │   ├── Poly_dataSet.csv
 │   └── Salary_DataSet.csv
 ├── 📁 Libraries/                        # Planned: NumPy, Pandas, Matplotlib, Seaborn notes
-├── 📁 EDA/                              # Planned: Expanded EDA notebooks
-├── 📁 Preprocessing/                    # Planned: Organized preprocessing modules
-├── 📁 Regression/                       # Planned: Linear, Multiple & Polynomial Regression
+├── 📁 Regression/                       # Planned: Simple, Multiple & Polynomial Regression
 ├── 📁 Classification/                   # Planned: Logistic Regression, SVM, KNN, etc.
 └── 📄 README.md
 ```
@@ -185,11 +208,11 @@ winter-ml-training/
    jupyter notebook
    ```
 
-> **📝 Note on CSV paths:** Several notebooks reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')`), while local copies live in `Datasets/`. Either update the path to `'Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
+> **📝 Note on CSV paths:** Notebooks in `Preprocessing/` reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')`), while local copies live in `Datasets/`. Either update the path to `'../Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
 
 ### Option 2: Open in Google Colab
 
-Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.google.com/github` in the URL (or upload the notebook directly to [Google Colab](https://colab.research.google.com/)). For the Kaggle snippet in `Dataset_Input.ipynb`, ensure `kagglehub` is installed and accessible.
+Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.google.com/github` in the URL (or upload the notebook directly to [Google Colab](https://colab.research.google.com/)). For the Kaggle snippet in `Preprocessing/Dataset_Input.ipynb`, ensure `kagglehub` is installed and accessible.
 
 ---
 
@@ -201,7 +224,7 @@ Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.
 | **Environment** | Jupyter Notebook, Google Colab |
 | **Data Manipulation** | NumPy, Pandas |
 | **Visualization** | Matplotlib, Seaborn |
-| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`) |
+| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`, `linear_model`, `metrics`) |
 | **Dataset Access** | `kagglehub` |
 
 ---
@@ -214,10 +237,11 @@ Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.
 - [x] Categorical encoding (`LabelEncoder`, `OneHotEncoder`)
 - [x] Feature standardization (`StandardScaler`, `MinMaxScaler`)
 - [x] Train/test splitting (`train_test_split`)
+- [x] Regression evaluation metrics (`MAE`, `MSE`, `RMSE`, `R²` + residual plots)
 - [ ] Dedicated library practice notebooks (`Libraries/`)
 - [ ] Supervised learning — **Regression** (`Regression/`: Simple, Multiple, Polynomial)
 - [ ] Supervised learning — **Classification** (`Classification/`: Logistic Regression, SVM, KNN, etc.)
-- [ ] Model evaluation metrics (accuracy, precision/recall, F1, confusion matrix, R², RMSE)
+- [ ] Classification evaluation metrics (accuracy, precision/recall, F1, confusion matrix)
 
 ---
 
