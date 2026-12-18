@@ -1,1 +1,232 @@
+<div align="center">
 
+# ❄️ Winter ML Training
+
+**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion and EDA to preprocessing, feature scaling, and model-ready train/test pipelines.**
+
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Google Colab](https://img.shields.io/badge/Google%20Colab-Ready-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/)
+[![Scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-Arrays-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+
+<p>
+  <a href="#-about-this-repository">About</a> •
+  <a href="#-ml-workflow-covered">Workflow</a> •
+  <a href="#-notebooks-overview">Notebooks</a> •
+  <a href="#-datasets-catalog">Datasets</a> •
+  <a href="#-repository-structure">Structure</a> •
+  <a href="#-getting-started">Getting Started</a> •
+  <a href="#-roadmap">Roadmap</a>
+</p>
+
+</div>
+
+---
+
+## 📌 About This Repository
+
+`winter-ml-training` documents a structured **Machine Learning training program** built with Python and Jupyter Notebooks (many originally authored in Google Colab). Each notebook isolates a core stage of the ML pipeline with:
+
+- ✅ **Clear conceptual notes** explaining *why* a technique matters — not just *how* to call it
+- ⚖️ **Trade-off comparisons** (e.g., `StandardScaler` vs. `MinMaxScaler`, imputation vs. dropping rows, `LabelEncoder` vs. `OneHotEncoder`)
+- 🧪 **Reproducible experiments** using real-world and classic benchmark datasets
+- 🛡️ **Best practices** highlighted throughout, including preventing data leakage during preprocessing
+
+---
+
+## 🔄 ML Workflow Covered
+
+```mermaid
+flowchart LR
+    A["1. Dataset Input<br/>sklearn · CSV · Kaggle"] --> B["2. Exploratory<br/>Data Analysis (EDA)"]
+    B --> C["3. Data Cleaning<br/>Missing & Duplicates"]
+    C --> D["4. Feature Encoding<br/>Label & One-Hot"]
+    D --> E["5. Feature Scaling<br/>Standard & MinMax"]
+    E --> F["6. Train / Test Split<br/>80 / 20 Partition"]
+    F -.-> G["7. Regression &<br/>Classification (Next)"]
+
+    style A fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style B fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style C fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style D fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style E fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style F fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style G fill:#2d3748,stroke:#a0aec0,stroke-dasharray: 5 5,color:#e2e8f0
+```
+
+---
+
+## 📓 Notebooks Overview
+
+| # | Notebook | Dataset Used | Key Concepts & APIs |
+|:-:|:---------|:-------------|:--------------------|
+| 1 | **[Dataset_Input.ipynb](./Dataset_Input.ipynb)** | Iris (`sklearn` & Kaggle), `data.csv` | Loading data via `sklearn.datasets.load_iris()`, `pd.read_csv()`, and `kagglehub.dataset_download()` |
+| 2 | **[Exploratory_Data_Analysis.ipynb](./Exploratory_Data_Analysis.ipynb)** | Diabetes (`sklearn.datasets`) | DataFrame creation, `head`/`tail`, `shape`, `size`, `info`, `describe`, null & duplicate checks, `df.corr()`, Seaborn heatmap, Matplotlib scatter plot, and splitting `X` / `Y` |
+| 3 | **[Missing_And_Duplicates.ipynb](./Missing_And_Duplicates.ipynb)** | `Placement_Dataset.csv` | Mean imputation (`fillna()` + `SimpleImputer` reference), dropping nulls (`dropna()`), duplicate detection/removal (`duplicated()`, `drop_duplicates()`), and data-loss analysis |
+| 4 | **[Label_Encoding.ipynb](./Label_Encoding.ipynb)** | `iris_data.csv` | Categorical encoding with `LabelEncoder` and `OneHotEncoder(sparse_output=False)` (plus `pd.get_dummies()` reference) and ordinal vs. nominal trade-offs |
+| 5 | **[Data_Standardization.ipynb](./Data_Standardization.ipynb)** | Sample 2D NumPy arrays | `StandardScaler` vs. `MinMaxScaler`, and preventing data leakage with `fit_transform()` (train) vs. `transform()` (test) |
+| 6 | **[Train_Test_Split.ipynb](./Train_Test_Split.ipynb)** | Breast Cancer (`sklearn.datasets`) | Loading 30-feature binary classification data, separating features (`X`) and target (`Y`), and 80/20 splitting with `train_test_split(..., test_size=0.2, random_state=2)` |
+
+### 💡 Highlights & Key Takeaways
+
+<details>
+<summary><b>1. Dataset Input — Choosing the Right Source</b></summary>
+
+- **Scikit-learn built-in datasets:** Fast prototyping with clean toy datasets.
+- **Pandas local CSV:** Best for structured tabular files on disk or remote URLs.
+- **Kaggle API (`kagglehub`):** Programmatic access to community datasets and benchmarks without manual downloads.
+</details>
+
+<details>
+<summary><b>2. Exploratory Data Analysis — Know Your Data First</b></summary>
+
+- Maps descriptive feature names (`age`, `sex`, `bmi`, `bp`, etc.) and target (`chance`) into a Pandas DataFrame.
+- Checks structure, descriptive statistics, missing values, and duplicates before any modeling.
+- Visualizes feature relationships with a **Seaborn correlation heatmap** and a **Matplotlib scatter plot** (`bmi` vs. `chance`).
+</details>
+
+<details>
+<summary><b>3. Missing Values & Duplicates — Preserve Signal Carefully</b></summary>
+
+- On `Placement_Dataset.csv` (`215 × 15`), mean imputation preserves all rows (risking reduced variance), whereas `dropna()` shrinks the dataset to `148 × 15` (**~31% data loss**).
+- Includes commented reference patterns for `sklearn.impute.SimpleImputer` and `df.duplicated()` / `df.drop_duplicates()`.
+</details>
+
+<details>
+<summary><b>4. Feature Encoding — Ordinal vs. Nominal</b></summary>
+
+- **`LabelEncoder`:** Compact integer mapping; best for *ordinal* categories, as integers can imply unintended ranking for nominal data.
+- **`OneHotEncoder` / `pd.get_dummies()`:** Binary indicator columns for *nominal* data; avoids artificial ordering at the cost of higher dimensionality.
+</details>
+
+<details>
+<summary><b>5. Feature Standardization — The Golden Rule</b></summary>
+
+- **`StandardScaler`:** Centers features to **mean = 0, std = 1** (great for SVMs, linear models, and distributions close to Gaussian).
+- **`MinMaxScaler`:** Rescales values strictly to **`[0, 1]`** (useful for neural networks, KNN, and image data).
+- ⚠️ **Prevent Data Leakage:** Always call `.fit_transform()` on **training data** and `.transform()` only on **test data**.
+</details>
+
+<details>
+<summary><b>6. Train / Test Split — Fair Evaluation</b></summary>
+
+- Partitions the Breast Cancer dataset (30 numerical features, binary target) into an **80% training set** and **20% test set** with a fixed `random_state=2` for reproducibility before fitting downstream classifiers such as Logistic Regression.
+</details>
+
+---
+
+## 📊 Datasets Catalog
+
+All CSV files are organized inside the [`Datasets/`](./Datasets) directory:
+
+| File | Rows | Columns | Key Columns / Target | Common ML Use Case |
+|:-----|-----:|--------:|:---------------------|:-------------------|
+| [`data.csv`](./Datasets/data.csv) | 569 | 32* | `id`, `diagnosis`, cell radius/texture/area/etc. | Binary Classification (Breast Cancer Wisconsin) |
+| [`diabetes.csv`](./Datasets/diabetes.csv) | 768 | 9 | `Pregnancies`, `Glucose`, `BMI`, `Age` → `Outcome` | Binary Classification |
+| [`Placement_Dataset.csv`](./Datasets/Placement_Dataset.csv) | 215 | 15 | Academic scores, `workex`, `status`, `salary` | Data Cleaning, Classification & Regression |
+| [`iris_data.csv`](./Datasets/iris_data.csv) | 150 | 6 | Sepal/Petal dimensions → `Species` | Multi-class Classification & Encoding |
+| [`M_Regression.csv`](./Datasets/M_Regression.csv) | 50 | 4 | `indoor`, `outdoor`, `domestic` → `Profit` | Multiple Linear Regression |
+| [`Salary_DataSet.csv`](./Datasets/Salary_DataSet.csv) | 30 | 2 | `Experences` → `Salary` | Simple Linear Regression |
+| [`Poly_dataSet.csv`](./Datasets/Poly_dataSet.csv) | 10 | 2 | `Level` → `Salary` | Polynomial Regression |
+| [`DataSet.csv`](./Datasets/DataSet.csv) | 10 | 4 | `Developer`, `Age`, `Salary`, `Married` | Preprocessing & Missing-Value Practice |
+
+<sub>* `data.csv` contains 32 named columns (plus a trailing empty delimiter in the CSV header).</sub>
+
+---
+
+## 🗂️ Repository Structure
+
+```text
+winter-ml-training/
+├── 📄 Dataset_Input.ipynb               # Loading data (sklearn, CSV, kagglehub)
+├── 📄 Exploratory_Data_Analysis.ipynb   # Stats, null checks, heatmaps & scatter plots
+├── 📄 Missing_And_Duplicates.ipynb      # Imputation, dropping nulls & deduplication
+├── 📄 Label_Encoding.ipynb              # LabelEncoder & OneHotEncoder
+├── 📄 Data_Standardization.ipynb        # StandardScaler, MinMaxScaler & leakage rule
+├── 📄 Train_Test_Split.ipynb            # 80/20 train/test split on Breast Cancer data
+├── 📁 Datasets/                         # 8 bundled CSV datasets for practice
+│   ├── data.csv
+│   ├── DataSet.csv
+│   ├── diabetes.csv
+│   ├── iris_data.csv
+│   ├── M_Regression.csv
+│   ├── Placement_Dataset.csv
+│   ├── Poly_dataSet.csv
+│   └── Salary_DataSet.csv
+├── 📁 Libraries/                        # Planned: NumPy, Pandas, Matplotlib, Seaborn notes
+├── 📁 EDA/                              # Planned: Expanded EDA notebooks
+├── 📁 Preprocessing/                    # Planned: Organized preprocessing modules
+├── 📁 Regression/                       # Planned: Linear, Multiple & Polynomial Regression
+├── 📁 Classification/                   # Planned: Logistic Regression, SVM, KNN, etc.
+└── 📄 README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Option 1: Run Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/aryan6002261/winter-ml-training.git
+   cd winter-ml-training
+   ```
+
+2. **Install the required Python packages:**
+   ```bash
+   pip install numpy pandas scikit-learn matplotlib seaborn kagglehub jupyter
+   ```
+
+3. **Launch Jupyter Notebook (or JupyterLab):**
+   ```bash
+   jupyter notebook
+   ```
+
+> **📝 Note on CSV paths:** Several notebooks reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')`), while local copies live in `Datasets/`. Either update the path to `'Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
+
+### Option 2: Open in Google Colab
+
+Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.google.com/github` in the URL (or upload the notebook directly to [Google Colab](https://colab.research.google.com/)). For the Kaggle snippet in `Dataset_Input.ipynb`, ensure `kagglehub` is installed and accessible.
+
+---
+
+## 🧰 Tech Stack
+
+| Category | Tools |
+|:---------|:------|
+| **Language** | Python 3 |
+| **Environment** | Jupyter Notebook, Google Colab |
+| **Data Manipulation** | NumPy, Pandas |
+| **Visualization** | Matplotlib, Seaborn |
+| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`) |
+| **Dataset Access** | `kagglehub` |
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Dataset ingestion (`sklearn`, local CSV, `kagglehub`)
+- [x] Exploratory Data Analysis (summary stats, correlation heatmap, scatter plot)
+- [x] Handling missing values & duplicate records
+- [x] Categorical encoding (`LabelEncoder`, `OneHotEncoder`)
+- [x] Feature standardization (`StandardScaler`, `MinMaxScaler`)
+- [x] Train/test splitting (`train_test_split`)
+- [ ] Dedicated library practice notebooks (`Libraries/`)
+- [ ] Supervised learning — **Regression** (`Regression/`: Simple, Multiple, Polynomial)
+- [ ] Supervised learning — **Classification** (`Classification/`: Logistic Regression, SVM, KNN, etc.)
+- [ ] Model evaluation metrics (accuracy, precision/recall, F1, confusion matrix, R², RMSE)
+
+---
+
+## 👤 Author
+
+**Aryan Sharma** — [@aryan6002261](https://github.com/aryan6002261)
+
+If you find these notes helpful for learning Machine Learning fundamentals, feel free to ⭐ **star the repository**!
+
+<div align="center">
+  <sub>Built during Winter ML Training • Powered by Python & Scikit-learn</sub>
+</div>
