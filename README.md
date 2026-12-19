@@ -2,7 +2,7 @@
 
 # ❄️ Winter ML Training
 
-**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion, preprocessing, and EDA to regression modeling (linear, polynomial, SVR, trees, and forests) and model evaluation.**
+**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion, preprocessing, and EDA to regression, classification, and model evaluation.**
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
@@ -45,9 +45,10 @@ flowchart LR
     C --> D["4. Feature Encoding<br/>Label & One-Hot"]
     D --> E["5. Feature Scaling<br/>Standard & MinMax"]
     E --> F["6. Train / Test Split<br/>Partition Data"]
-    F --> G["7. Regression Models<br/>Linear · Poly · SVR · Trees"]
-    G --> H["8. Model Evaluation<br/>MAE · MSE · RMSE · R²"]
-    H -.-> I["9. Classification<br/>Models (Next)"]
+    F --> G["7. Regression<br/>Linear · Poly · SVR · Trees"]
+    F --> H["8. Classification<br/>Logistic Reg · KNN"]
+    G --> I["9. Evaluation Metrics<br/>MAE · MSE · RMSE · R²<br/>Accuracy · CM · ROC/AUC"]
+    H --> I
 
     style A fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style B fill:#1e3a5f,stroke:#4da6ff,color:#fff
@@ -57,7 +58,7 @@ flowchart LR
     style F fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style G fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style H fill:#1e3a5f,stroke:#4da6ff,color:#fff
-    style I fill:#2d3748,stroke:#a0aec0,stroke-dasharray: 5 5,color:#e2e8f0
+    style I fill:#14532d,stroke:#4ade80,color:#fff
 ```
 
 ---
@@ -89,17 +90,31 @@ flowchart LR
 | 9 | **[Multiple_Linear_Regression.ipynb](./Regression/Multiple_Linear_Regression.ipynb)** | `M_Regression.csv` | Multiple linear regression (`Y = b₀ + b₁X₁ + … + bₙXₙ`), 70/30 split, predicting `Profit` from 3 spend features (test R² = `0.9355`) |
 | 10 | **[Polynomial_Regression.ipynb](./Regression/Polynomial_Regression.ipynb)** | `Poly_dataSet.csv` | Non-linear curve fitting using `PolynomialFeatures(degree=2)` compared side-by-side against plain `LinearRegression` |
 | 11 | **[Support_Vector_Regression.ipynb](./Regression/Support_Vector_Regression.ipynb)** | `Poly_dataSet.csv` | `SVR(kernel='rbf')` with mandatory `StandardScaler` on both `X` and `y`, plus `inverse_transform()` for predictions |
-| 12 | **[DTR_And_RFR.ipynb](./Regression/DTR_And_RFR.ipynb)** | `Poly_dataSet.csv` | `DecisionTreeRegressor` vs. `RandomForestRegressor(n_estimators=10)` with high-resolution `X_grid` (`0.01` step) plots |
+| 12 | **[DTR_And_RFR.ipynb](./Regression/DTR_And_RFR.ipynb)** | `Poly_dataSet.csv` | `DecisionTreeRegressor` (raw + `0.1`-step grid, level `8` prediction) vs. `RandomForestRegressor(n_estimators=10)` (`0.01`-step grid, level `6.5` prediction) |
 
-#### 🏆 Non-Linear Model Comparison (`Poly_dataSet.csv` — Predicted Salary at Level `6.5`)
+#### 🏆 Non-Linear Model Comparison (`Poly_dataSet.csv`)
 
-| Model | Notebook | Key Setting | Predicted Salary |
-|:------|:---------|:------------|-----------------:|
-| **Linear Regression** *(baseline)* | `Polynomial_Regression.ipynb` | Degree `1` straight line | `330,378.79` |
-| **Polynomial Regression** | `Polynomial_Regression.ipynb` | `PolynomialFeatures(degree=2)` | `189,498.11` |
-| **Support Vector Regression (SVR)** | `Support_Vector_Regression.ipynb` | `kernel='rbf'` + `StandardScaler` | `170,370.02` |
-| **Random Forest Regression** | `DTR_And_RFR.ipynb` | `n_estimators=10, random_state=0` | `167,000.00` |
-| **Decision Tree Regression** | `DTR_And_RFR.ipynb` | `random_state=0` | `150,000.00` |
+| Model | Notebook | Key Setting | Query Level | Predicted Salary |
+|:------|:---------|:------------|:-----------:|-----------------:|
+| **Linear Regression** *(baseline)* | `Polynomial_Regression.ipynb` | Degree `1` straight line | `6.5` | `330,378.79` |
+| **Polynomial Regression** | `Polynomial_Regression.ipynb` | `PolynomialFeatures(degree=2)` | `6.5` | `189,498.11` |
+| **Support Vector Regression (SVR)** | `Support_Vector_Regression.ipynb` | `kernel='rbf'` + `StandardScaler` | `6.5` | `170,370.02` |
+| **Random Forest Regression** | `DTR_And_RFR.ipynb` | `n_estimators=10, random_state=0` | `6.5` | `167,000.00` |
+| **Decision Tree Regression** | `DTR_And_RFR.ipynb` | `random_state=0` | `8.0` | `300,000.00` |
+
+### 🎯 Classification ([`Classification/`](./Classification))
+
+| # | Notebook | Dataset Used | Key Concepts & APIs |
+|:-:|:---------|:-------------|:--------------------|
+| 13 | **[Logistic_Regression.ipynb](./Classification/Logistic_Regression.ipynb)** | `LR.csv` | `LogisticRegression(random_state=0)`, 75/25 split, `StandardScaler`, `confusion_matrix`, `accuracy_score` (`0.89`), and train/test decision boundary plots (`contourf`) |
+| 14 | **[K_Nearest_Neighbors.ipynb](./Classification/K_Nearest_Neighbors.ipynb)** | `LR.csv` | `KNeighborsClassifier(n_neighbors=5, metric='minkowski', p=2)`, `confusion_matrix`, `accuracy_score` (`0.93`), `classification_report`, `roc_curve`, `roc_auc_score` (`0.9237`), and decision boundaries |
+
+#### 🥇 Classifier Comparison (`LR.csv` — 75/25 Split, `100` Test Samples)
+
+| Classifier | Accuracy | Confusion Matrix (`[[TN, FP], [FN, TP]]`) | ROC-AUC |
+|:-----------|:--------:|:-----------------------------------------:|:-------:|
+| **Logistic Regression** | **`0.89`** | `[[65, 3], [8, 24]]` | — |
+| **K-Nearest Neighbors (`K=5`)** | **`0.93`** | `[[64, 4], [3, 29]]` | **`0.9237`** |
 
 ### 💡 Highlights & Key Takeaways
 
@@ -183,8 +198,22 @@ flowchart LR
 <details>
 <summary><b>12. Decision Tree & Random Forest Regression</b></summary>
 
-- Compares a single `DecisionTreeRegressor` (`150,000` at level `6.5`) against an ensemble `RandomForestRegressor(n_estimators=10)` (`167,000` at level `6.5`).
-- Uses a dense `0.01`-step grid (`X_grid`) to visualize the characteristic step-function predictions of tree-based regressors.
+- Fits a `DecisionTreeRegressor(random_state=0)` (visualized on both raw points and a `0.1`-step grid, predicting `300,000` at level `8`) alongside a `RandomForestRegressor(n_estimators=10, random_state=0)` (visualized on a `0.01`-step grid, predicting `167,000` at level `6.5`).
+- Highlights the characteristic step-function predictions produced by tree-based regressors.
+</details>
+
+<details>
+<summary><b>13. Logistic Regression — Linear Decision Boundary</b></summary>
+
+- Classifies customer purchases (`LR.csv`: `Age`, `Salary` → `Purchased`) using a 75/25 split (`random_state=0`) and `StandardScaler`.
+- Evaluates with a confusion matrix (`[[65, 3], [8, 24]]`) and **89% accuracy**, and plots linear decision boundaries for both training and test sets using `ListedColormap` and `contourf`.
+</details>
+
+<details>
+<summary><b>14. K-Nearest Neighbors (KNN) — Non-Linear Classification & ROC/AUC</b></summary>
+
+- Uses `KNeighborsClassifier(n_neighbors=5, metric='minkowski', p=2)` (Euclidean distance) on the same scaled `LR.csv` split.
+- Improves test performance to **93% accuracy** (`[[64, 4], [3, 29]]`), adds a full `classification_report` (macro avg F1 `0.92`, weighted avg F1 `0.93`), plots the **ROC curve**, reports **ROC-AUC = `0.9237`**, and visualizes curved train/test decision regions.
 </details>
 
 ---
@@ -197,6 +226,7 @@ All CSV files are organized inside the [`Datasets/`](./Datasets) directory:
 |:-----|-----:|--------:|:---------------------|:-------------------|
 | [`data.csv`](./Datasets/data.csv) | 569 | 32* | `id`, `diagnosis`, cell radius/texture/area/etc. | Binary Classification (Breast Cancer Wisconsin) |
 | [`diabetes.csv`](./Datasets/diabetes.csv) | 768 | 9 | `Pregnancies`, `Glucose`, `BMI`, `Age` → `Outcome` | Binary Classification |
+| [`LR.csv`](./Datasets/LR.csv) | 400 | 3 | `Age`, `Salary` → `Purchased` | Binary Classification (Logistic Regression & KNN) |
 | [`Placement_Dataset.csv`](./Datasets/Placement_Dataset.csv) | 215 | 15 | Academic scores, `workex`, `status`, `salary` | Data Cleaning, Classification & Regression |
 | [`iris_data.csv`](./Datasets/iris_data.csv) | 150 | 6 | Sepal/Petal dimensions → `Species` | Multi-class Classification & Encoding |
 | [`M_Regression.csv`](./Datasets/M_Regression.csv) | 50 | 4 | `indoor`, `outdoor`, `domestic` → `Profit` | Multiple Linear Regression |
@@ -227,17 +257,20 @@ winter-ml-training/
 │   ├── Polynomial_Regression.ipynb      # Degree-2 polynomial vs. linear baseline
 │   ├── Support_Vector_Regression.ipynb  # RBF SVR with StandardScaler & inverse_transform
 │   └── DTR_And_RFR.ipynb                # Decision Tree & Random Forest regression
-├── 📁 Datasets/                         # 8 bundled CSV datasets for practice
+├── 📁 Classification/                   # Supervised classification algorithms (2 notebooks)
+│   ├── Logistic_Regression.ipynb        # Logistic Regression on LR.csv (89% accuracy)
+│   └── K_Nearest_Neighbors.ipynb        # KNN (K=5) + classification report & ROC/AUC (93%)
+├── 📁 Datasets/                         # 9 bundled CSV datasets for practice
 │   ├── data.csv
 │   ├── DataSet.csv
 │   ├── diabetes.csv
 │   ├── iris_data.csv
+│   ├── LR.csv
 │   ├── M_Regression.csv
 │   ├── Placement_Dataset.csv
 │   ├── Poly_dataSet.csv
 │   └── Salary_DataSet.csv
 ├── 📁 Libraries/                        # Planned: NumPy, Pandas, Matplotlib, Seaborn notes
-├── 📁 Classification/                   # Planned: Logistic Regression, SVM, KNN, etc.
 └── 📄 README.md
 ```
 
@@ -263,7 +296,7 @@ winter-ml-training/
    jupyter notebook
    ```
 
-> **📝 Note on CSV paths:** Notebooks in `Preprocessing/` and `Regression/` reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')` or `pd.read_csv('Poly_dataSet.csv')`), while local copies live in `Datasets/`. Either update the path to `'../Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
+> **📝 Note on CSV paths:** Notebooks in `Preprocessing/`, `Regression/`, and `Classification/` reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')` or `pd.read_csv('LR.csv')`), while local copies live in `Datasets/`. Either update the path to `'../Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
 
 ### Option 2: Open in Google Colab
 
@@ -279,7 +312,7 @@ Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.
 | **Environment** | Jupyter Notebook, Google Colab |
 | **Data Manipulation** | NumPy, Pandas |
 | **Visualization** | Matplotlib, Seaborn |
-| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`, `linear_model`, `svm`, `tree`, `ensemble`, `metrics`) |
+| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`, `linear_model`, `svm`, `tree`, `ensemble`, `neighbors`, `metrics`) |
 | **Dataset Access** | `kagglehub` |
 
 ---
@@ -294,9 +327,10 @@ Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.
 - [x] Train/test splitting (`train_test_split`)
 - [x] Regression evaluation metrics (`MAE`, `MSE`, `RMSE`, `R²` + residual plots)
 - [x] Supervised learning — **Regression** (`Regression/`: Simple, Multiple, Polynomial, SVR, Decision Tree & Random Forest)
+- [x] Supervised learning — **Classification** (`Classification/`: Logistic Regression, K-Nearest Neighbors)
+- [x] Classification evaluation metrics (accuracy, confusion matrix, precision/recall, F1, ROC curve & AUC)
+- [ ] More classification algorithms (`SVM`, Naive Bayes, Decision Tree & Random Forest Classifiers)
 - [ ] Dedicated library practice notebooks (`Libraries/`)
-- [ ] Supervised learning — **Classification** (`Classification/`: Logistic Regression, SVM, KNN, etc.)
-- [ ] Classification evaluation metrics (accuracy, precision/recall, F1, confusion matrix)
 
 ---
 
