@@ -2,7 +2,7 @@
 
 # ❄️ Winter ML Training
 
-**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion, preprocessing, and EDA to feature scaling, train/test splitting, and regression model evaluation.**
+**A hands-on Machine Learning learning log and notebook collection covering the end-to-end ML workflow — from data ingestion, preprocessing, and EDA to regression modeling (linear, polynomial, SVR, trees, and forests) and model evaluation.**
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
@@ -44,9 +44,10 @@ flowchart LR
     B --> C["3. Data Cleaning<br/>Missing & Duplicates"]
     C --> D["4. Feature Encoding<br/>Label & One-Hot"]
     D --> E["5. Feature Scaling<br/>Standard & MinMax"]
-    E --> F["6. Train / Test Split<br/>80 / 20 Partition"]
-    F --> G["7. Model Evaluation<br/>MAE · MSE · RMSE · R²"]
-    G -.-> H["8. More Regression &<br/>Classification (Next)"]
+    E --> F["6. Train / Test Split<br/>Partition Data"]
+    F --> G["7. Regression Models<br/>Linear · Poly · SVR · Trees"]
+    G --> H["8. Model Evaluation<br/>MAE · MSE · RMSE · R²"]
+    H -.-> I["9. Classification<br/>Models (Next)"]
 
     style A fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style B fill:#1e3a5f,stroke:#4da6ff,color:#fff
@@ -55,7 +56,8 @@ flowchart LR
     style E fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style F fill:#1e3a5f,stroke:#4da6ff,color:#fff
     style G fill:#1e3a5f,stroke:#4da6ff,color:#fff
-    style H fill:#2d3748,stroke:#a0aec0,stroke-dasharray: 5 5,color:#e2e8f0
+    style H fill:#1e3a5f,stroke:#4da6ff,color:#fff
+    style I fill:#2d3748,stroke:#a0aec0,stroke-dasharray: 5 5,color:#e2e8f0
 ```
 
 ---
@@ -78,6 +80,26 @@ flowchart LR
 |:-:|:---------|:-------------|:--------------------|
 | 6 | **[Exploratory_Data_Analysis.ipynb](./Evaluation_And_Analysis/Exploratory_Data_Analysis.ipynb)** | Diabetes (`sklearn.datasets`) | DataFrame creation, `head`/`tail`, `shape`, `size`, `info`, `describe`, null & duplicate checks, `df.corr()`, Seaborn heatmap, Matplotlib scatter plot, and splitting `X` / `Y` |
 | 7 | **[Evaluation_Metrics.ipynb](./Evaluation_And_Analysis/Evaluation_Metrics.ipynb)** | Diabetes (`sklearn.datasets`) | Fitting `LinearRegression` (80/20 split), computing **MAE**, **MSE**, **RMSE**, and **R² Score**, summary table, Actual vs. Predicted scatter plot, and residual distribution (`sns.histplot` with KDE) |
+
+### 📉 Regression ([`Regression/`](./Regression))
+
+| # | Notebook | Dataset Used | Key Concepts & APIs |
+|:-:|:---------|:-------------|:--------------------|
+| 8 | **[Single_Linear_Regression.ipynb](./Regression/Single_Linear_Regression.ipynb)** | `Salary_DataSet.csv` | Simple linear regression (`Y = b₀ + b₁X`), 80/20 split, training/test fit visualizations, and `r2_score` (train R² = `0.9412`) |
+| 9 | **[Multiple_Linear_Regression.ipynb](./Regression/Multiple_Linear_Regression.ipynb)** | `M_Regression.csv` | Multiple linear regression (`Y = b₀ + b₁X₁ + … + bₙXₙ`), 70/30 split, predicting `Profit` from 3 spend features (test R² = `0.9355`) |
+| 10 | **[Polynomial_Regression.ipynb](./Regression/Polynomial_Regression.ipynb)** | `Poly_dataSet.csv` | Non-linear curve fitting using `PolynomialFeatures(degree=2)` compared side-by-side against plain `LinearRegression` |
+| 11 | **[Support_Vector_Regression.ipynb](./Regression/Support_Vector_Regression.ipynb)** | `Poly_dataSet.csv` | `SVR(kernel='rbf')` with mandatory `StandardScaler` on both `X` and `y`, plus `inverse_transform()` for predictions |
+| 12 | **[DTR_And_RFR.ipynb](./Regression/DTR_And_RFR.ipynb)** | `Poly_dataSet.csv` | `DecisionTreeRegressor` vs. `RandomForestRegressor(n_estimators=10)` with high-resolution `X_grid` (`0.01` step) plots |
+
+#### 🏆 Non-Linear Model Comparison (`Poly_dataSet.csv` — Predicted Salary at Level `6.5`)
+
+| Model | Notebook | Key Setting | Predicted Salary |
+|:------|:---------|:------------|-----------------:|
+| **Linear Regression** *(baseline)* | `Polynomial_Regression.ipynb` | Degree `1` straight line | `330,378.79` |
+| **Polynomial Regression** | `Polynomial_Regression.ipynb` | `PolynomialFeatures(degree=2)` | `189,498.11` |
+| **Support Vector Regression (SVR)** | `Support_Vector_Regression.ipynb` | `kernel='rbf'` + `StandardScaler` | `170,370.02` |
+| **Random Forest Regression** | `DTR_And_RFR.ipynb` | `n_estimators=10, random_state=0` | `167,000.00` |
+| **Decision Tree Regression** | `DTR_And_RFR.ipynb` | `random_state=0` | `150,000.00` |
 
 ### 💡 Highlights & Key Takeaways
 
@@ -137,6 +159,34 @@ flowchart LR
 - Plots **Actual vs. Predicted** values and the **Prediction Error distribution** with a KDE curve (`sns.histplot`).
 </details>
 
+<details>
+<summary><b>8–9. Simple & Multiple Linear Regression</b></summary>
+
+- **Simple (`Salary_DataSet.csv`):** Models `Salary` from years of experience with an 80/20 split (`random_state=0`), plots both training and test sets against the regression line, and achieves a training R² of **`0.9412`**.
+- **Multiple (`M_Regression.csv`):** Models `Profit` from `indoor`, `outdoor`, and `domestic` features with a 70/30 split (`random_state=0`), achieving a test R² of **`0.9355`**.
+</details>
+
+<details>
+<summary><b>10. Polynomial Regression — Capturing Curvature</b></summary>
+
+- Transforms the single `Level` feature into quadratic features via `PolynomialFeatures(degree=2)` so a linear model can fit curved relationships on `Poly_dataSet.csv`.
+- Shows why a straight line overshoots at level `6.5` (`330,378.79`) compared to the degree-2 curve (`189,498.11`).
+</details>
+
+<details>
+<summary><b>11. Support Vector Regression (SVR) — Scaling Is Mandatory</b></summary>
+
+- Uses `SVR(kernel='rbf')` to fit non-linear trends inside an epsilon margin.
+- Applies `StandardScaler` separately to `X` and `y` before training, then calls `sc_y.inverse_transform()` to convert scaled predictions back to salary units (`170,370.02` at level `6.5`).
+</details>
+
+<details>
+<summary><b>12. Decision Tree & Random Forest Regression</b></summary>
+
+- Compares a single `DecisionTreeRegressor` (`150,000` at level `6.5`) against an ensemble `RandomForestRegressor(n_estimators=10)` (`167,000` at level `6.5`).
+- Uses a dense `0.01`-step grid (`X_grid`) to visualize the characteristic step-function predictions of tree-based regressors.
+</details>
+
 ---
 
 ## 📊 Datasets Catalog
@@ -171,6 +221,12 @@ winter-ml-training/
 ├── 📁 Evaluation_And_Analysis/          # EDA & model performance evaluation
 │   ├── Exploratory_Data_Analysis.ipynb  # Stats, null checks, heatmaps & scatter plots
 │   └── Evaluation_Metrics.ipynb         # LinearRegression + MAE, MSE, RMSE, R² & residual plots
+├── 📁 Regression/                       # Supervised regression algorithms (5 notebooks)
+│   ├── Single_Linear_Regression.ipynb   # Simple linear regression on Salary_DataSet.csv
+│   ├── Multiple_Linear_Regression.ipynb # Multiple linear regression on M_Regression.csv
+│   ├── Polynomial_Regression.ipynb      # Degree-2 polynomial vs. linear baseline
+│   ├── Support_Vector_Regression.ipynb  # RBF SVR with StandardScaler & inverse_transform
+│   └── DTR_And_RFR.ipynb                # Decision Tree & Random Forest regression
 ├── 📁 Datasets/                         # 8 bundled CSV datasets for practice
 │   ├── data.csv
 │   ├── DataSet.csv
@@ -181,7 +237,6 @@ winter-ml-training/
 │   ├── Poly_dataSet.csv
 │   └── Salary_DataSet.csv
 ├── 📁 Libraries/                        # Planned: NumPy, Pandas, Matplotlib, Seaborn notes
-├── 📁 Regression/                       # Planned: Simple, Multiple & Polynomial Regression
 ├── 📁 Classification/                   # Planned: Logistic Regression, SVM, KNN, etc.
 └── 📄 README.md
 ```
@@ -208,7 +263,7 @@ winter-ml-training/
    jupyter notebook
    ```
 
-> **📝 Note on CSV paths:** Notebooks in `Preprocessing/` reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')`), while local copies live in `Datasets/`. Either update the path to `'../Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
+> **📝 Note on CSV paths:** Notebooks in `Preprocessing/` and `Regression/` reference CSVs by filename only (e.g., `pd.read_csv('Placement_Dataset.csv')` or `pd.read_csv('Poly_dataSet.csv')`), while local copies live in `Datasets/`. Either update the path to `'../Datasets/<filename>.csv'` or upload the CSV when running inside Google Colab.
 
 ### Option 2: Open in Google Colab
 
@@ -224,7 +279,7 @@ Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.
 | **Environment** | Jupyter Notebook, Google Colab |
 | **Data Manipulation** | NumPy, Pandas |
 | **Visualization** | Matplotlib, Seaborn |
-| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`, `linear_model`, `metrics`) |
+| **Machine Learning** | Scikit-learn (`datasets`, `preprocessing`, `impute`, `model_selection`, `linear_model`, `svm`, `tree`, `ensemble`, `metrics`) |
 | **Dataset Access** | `kagglehub` |
 
 ---
@@ -238,8 +293,8 @@ Click any `.ipynb` file on GitHub and replace `github.com` with `colab.research.
 - [x] Feature standardization (`StandardScaler`, `MinMaxScaler`)
 - [x] Train/test splitting (`train_test_split`)
 - [x] Regression evaluation metrics (`MAE`, `MSE`, `RMSE`, `R²` + residual plots)
+- [x] Supervised learning — **Regression** (`Regression/`: Simple, Multiple, Polynomial, SVR, Decision Tree & Random Forest)
 - [ ] Dedicated library practice notebooks (`Libraries/`)
-- [ ] Supervised learning — **Regression** (`Regression/`: Simple, Multiple, Polynomial)
 - [ ] Supervised learning — **Classification** (`Classification/`: Logistic Regression, SVM, KNN, etc.)
 - [ ] Classification evaluation metrics (accuracy, precision/recall, F1, confusion matrix)
 
